@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · FoodAI{% endblock %}
+{% block content %}
+<section class="page-intro dashboard-intro"><div><div class="eyebrow">YOUR FOOD JOURNAL</div><h1>Hello, {{ session.get('user_name','there') }}.</h1><p>A snapshot of the food you've explored with FoodAI.</p></div><a class="button primary" href="{{ url_for('scanner') }}">＋ New analysis</a></section>
+<div class="stats-grid">
+  <div class="stat-card"><span>Total analyses</span><b>{{ totals.count }}</b><small>Food images analyzed</small></div>
+  <div class="stat-card"><span>Calories logged</span><b>{{ '%.0f'|format(totals.calories) }}</b><small>kcal across saved entries</small></div>
+  <div class="stat-card"><span>Protein logged</span><b>{{ '%.1f'|format(totals.protein) }} g</b><small>Across saved entries</small></div>
+  <div class="stat-card"><span>Carbs logged</span><b>{{ '%.1f'|format(totals.carbs) }} g</b><small>Across saved entries</small></div>
+</div>
+<div class="dashboard-grid">
+  <section class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent analyses</h2></div><a href="{{ url_for('history') }}">See all →</a></div>
+  {% if rows %}<div class="history-list">{% for row in rows %}<div class="history-item"><img src="{{ url_for('static', filename='uploads/' + row.image_name) }}" alt=""><div><b>{{ row.predicted_food }}</b><small>{{ row.category }} · {{ row.created_at[:10] }}</small></div><strong>{{ '%.0f'|format(row.calories) }} kcal</strong></div>{% endfor %}</div>{% else %}<div class="empty-state"><div>✳</div><h3>Your journal starts here.</h3><p>Analyze your first food image to see your activity.</p><a class="button primary" href="{{ url_for('scanner') }}">Scan a food</a></div>{% endif %}
+  </section>
+  <aside class="panel insight-panel"><div class="eyebrow">NUTRITION SNAPSHOT</div><h2>Macro overview</h2><p class="muted">Totals from all your saved analyses.</p><canvas id="macroChart" height="220"></canvas><p class="fine-print">These totals describe saved image analyses, not a verified daily food diary.</p><a class="button secondary full" href="{{ url_for('report') }}">Download CSV report</a></aside>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const canvas=document.getElementById('macroChart');
+if(canvas){new Chart(canvas,{type:'doughnut',data:{labels:['Protein','Carbs','Fat'],datasets:[{data:[{{ totals.protein }},{{ totals.carbs }},{{ totals.fat }}],backgroundColor:['#567b54','#e4b66a','#d98d75'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}},cutout:'68%'}});}
+</script>{% endblock %}

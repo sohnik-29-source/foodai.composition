@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Food scanner · FoodAI{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">FOOD IMAGE ANALYSIS</div><h1>Let's identify your meal.</h1><p>Upload one clear food photo. FoodAI will return its five most likely Food-101 matches.</p></section>
+<form class="scanner-panel" method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data">
+  <label class="upload-zone" for="food_image" id="uploadZone">
+    <div class="upload-symbol">↑</div><h2>Drop your food image here</h2><p>or click to browse · JPG, PNG, WEBP · up to 8 MB</p>
+    <input id="food_image" name="food_image" type="file" accept="image/png,image/jpeg,image/webp" required>
+    <img id="previewImage" class="preview-image" alt="Selected food preview">
+  </label>
+  <div class="scanner-controls"><label>Serving size <div class="serving-control"><input type="number" name="serving_grams" min="25" max="1000" value="100"><span>grams</span></div></label><button class="button primary" type="submit">Analyze food <span>↗</span></button></div>
+  <p class="fine-print">Nutrition is estimated from a reference value per 100 g and scaled to your selected serving size. It is not a medical or dietary diagnosis.</p>
+</form>
+{% endblock %}

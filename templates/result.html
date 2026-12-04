@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Analysis results · FoodAI{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">YOUR FOODAI RESULTS</div><h1>Here's what we found.</h1><p>Review the predicted class and estimated nutrition for your selected serving.</p></section>
+<div class="result-layout">
+  <section class="result-main">
+    <div class="result-photo"><img src="{{ url_for('static', filename='uploads/' + image_name) }}" alt="Uploaded food"></div>
+    <div class="result-title"><div><div class="eyebrow">TOP PREDICTION</div><h2>{{ food }}</h2><p>{{ nutrition.category }} · {{ grams }} g serving</p></div><div class="confidence"><b>{{ confidence }}%</b><small>confidence</small></div></div>
+    <div class="panel"><h3>Other possible matches</h3>{% for p in predictions %}<div class="prediction-row"><span>{{ p.label }}</span><div class="bar-track"><div class="bar-fill" style="width:{{ p.score }}%"></div></div><b>{{ p.score }}%</b></div>{% endfor %}</div>
+  </section>
+  <section class="nutrition-panel">
+    <div class="eyebrow">ESTIMATED NUTRITION</div><h2>Your serving</h2><p class="muted">Approximate values for {{ grams }} grams.</p>
+    <div class="calorie-block"><strong>{{ nutrition.calories }}</strong><span>kcal</span><small>Estimated energy</small></div>
+    <div class="macro-list">
+      <div><span>Protein</span><b>{{ nutrition.protein }} g</b></div>
+      <div><span>Carbohydrates</span><b>{{ nutrition.carbs }} g</b></div>
+      <div><span>Total fat</span><b>{{ nutrition.fat }} g</b></div>
+      <div><span>Fiber</span><b>{{ nutrition.fiber }} g</b></div>
+    </div>
+    <p class="fine-print">Nutrition values are reference estimates, not measurements of this exact image. Ingredients, preparation and portion size can change the actual values.</p>
+    <a class="button primary full" href="{{ url_for('scanner') }}">Analyze another food</a>
+    <a class="text-link centered" href="{{ url_for('history') }}">View analysis history</a>
+  </section>
+</div>
+{% endblock %}

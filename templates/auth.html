@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'signup' else 'Log in' }} · FoodAI{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-photo"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85" alt="Fresh colorful salad"><div><span class="eyebrow">A FRESH WAY TO EXPLORE FOOD</span><h2>Small choices.<br>Better awareness.</h2></div></div>
+  <form class="auth-form" method="post">
+    <div class="eyebrow">WELCOME TO FOODAI</div>
+    <h1>{{ 'Create your account' if mode == 'signup' else 'Welcome back' }}</h1>
+    <p>{{ 'Save your food discoveries and nutrition history.' if mode == 'signup' else 'Log in to continue exploring your food journal.' }}</p>
+    {% if mode == 'signup' %}<label>Your name<input name="name" required autocomplete="name" placeholder="Your name"></label>{% endif %}
+    <label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input type="password" name="password" required minlength="8" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" placeholder="At least 8 characters"></label>
+    <button class="button primary full" type="submit">{{ 'Create account' if mode == 'signup' else 'Log in' }}</button>
+    <p class="auth-switch">{% if mode == 'signup' %}Already have an account? <a href="{{ url_for('login') }}">Log in</a>{% else %}New to FoodAI? <a href="{{ url_for('signup') }}">Create an account</a>{% endif %}</p>
+  </form>
+</section>
+{% endblock %}

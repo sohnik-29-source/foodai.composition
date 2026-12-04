@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}History · FoodAI{% endblock %}
+{% block content %}
+<section class="page-intro dashboard-intro"><div><div class="eyebrow">YOUR SAVED DISCOVERIES</div><h1>Analysis history.</h1><p>All food images you've analyzed while logged in.</p></div><a class="button secondary" href="{{ url_for('report') }}">Download CSV ↓</a></section>
+<section class="panel history-panel">
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>Food</th><th>Category</th><th>Confidence</th><th>Serving</th><th>Calories</th><th>Date</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><div class="table-food"><img src="{{ url_for('static', filename='uploads/' + row.image_name) }}" alt=""><b>{{ row.predicted_food }}</b></div></td><td>{{ row.category }}</td><td>{{ '%.1f'|format(row.confidence) }}%</td><td>{{ row.serving_grams }} g</td><td>{{ '%.0f'|format(row.calories) }} kcal</td><td>{{ row.created_at[:10] }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><div>⌁</div><h3>No analyses yet</h3><p>Your saved results will appear here.</p><a class="button primary" href="{{ url_for('scanner') }}">Start scanning</a></div>{% endif %}
+</section>
+{% endblock %}
